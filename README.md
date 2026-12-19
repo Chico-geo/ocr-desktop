@@ -2,7 +2,7 @@
 
 Extract source code or text from an image with Tesseract. Review and edit the result, then save it as a UTF-8 file. OCR Desktop processes one image at a time locally.
 
-![OCR Desktop recognizing a French example](docs/screenshot.png)
+![OCR Desktop displaying extracted Python code and confirming a saved Python file](docs/screenshot.png)
 
 ## Demo
 
