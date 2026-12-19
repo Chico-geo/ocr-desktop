@@ -1,6 +1,6 @@
 # OCR Desktop
 
-Extract text from an image with Tesseract, preview it, and save a UTF-8 text file. The application processes images locally. It supports one image at a time.
+Extract source code or text from an image with Tesseract. Review and edit the result, then save it as a UTF-8 file. OCR Desktop processes one image at a time locally.
 
 ![OCR Desktop recognizing a French example](docs/screenshot.png)
 
@@ -20,11 +20,19 @@ If Tesseract is outside PATH, set `$env:TESSERACT_CMD` to the full path of `tess
 
 ## Try it
 
+### Source code
+
+1. Open a screenshot and click **Extract code**. For best results, crop it to the code and use a monospaced font.
+2. Check the editable result, especially indentation, quotes, and punctuation. For detected Python, the app checks the extracted syntax without running the code.
+3. Confirm or change **Save as**, then click **Save file**. The app suggests an extension such as `.py`, `.html`, `.js`, `.ts`, `.css`, `.json`, `.sql`, `.c`, `.cpp`, or `.java`. If detection is unclear, choose the file type yourself.
+
+### Plain text
+
 1. Open [the English sample](examples/english.png) or [the French sample](examples/french.png).
 2. Choose **English (eng)** or **French (fra)**, then click **Extract text**.
-3. Read the preview and click **Save text** to choose a destination. The app asks before replacing an existing file.
+3. Review the result and click **Save file** to choose a destination. The app asks before replacing an existing file.
 
-The file picker lists PNG, JPEG, BMP and TIFF. Recognition quality depends on image quality and the selected trained data. The app reads the first frame of a multi-frame image.
+The file picker lists PNG, JPEG, WebP, BMP and TIFF. Recognition quality depends on image quality and the selected trained data. The app reads the first frame of a multi-frame image.
 
 ## Verification
 

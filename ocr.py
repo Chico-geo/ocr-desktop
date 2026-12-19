@@ -48,12 +48,16 @@ def installed_languages():
     return languages
 
 
-def extract_text(image_path, language):
+def recognize_image(image_path, language, *, preprocess=None, options=()):
     try:
         with Image.open(image_path) as source, BytesIO() as data:
             with ImageOps.exif_transpose(source) as oriented:
                 with oriented.convert("RGB") as image:
-                    image.save(data, format="PNG", dpi=(300, 300))
+                    if preprocess is None:
+                        image.save(data, format="PNG", dpi=(300, 300))
+                    else:
+                        with preprocess(image) as processed:
+                            processed.save(data, format="PNG", dpi=(300, 300))
             image_bytes = data.getvalue()
     except FileNotFoundError as exc:
         raise OcrError("The image was not found. Choose it again.") from exc
@@ -62,7 +66,11 @@ def extract_text(image_path, language):
     except OSError as exc:
         raise OcrError(f"Could not read the image: {exc}") from exc
 
-    return run_tesseract(["stdin", "stdout", "-l", language], image=image_bytes, timeout=60).strip()
+    return run_tesseract(["stdin", "stdout", "-l", language, *options], image=image_bytes, timeout=60)
+
+
+def extract_text(image_path, language):
+    return recognize_image(image_path, language).strip()
 
 
 def save_text(path, text, *, overwrite=False):
