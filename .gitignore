@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+.idea/
+.vscode/
+.env
+main.zip
+C1.png
+C2.png
+logo.gif
+output/
