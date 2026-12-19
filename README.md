@@ -4,6 +4,10 @@ Extract source code or text from an image with Tesseract. Review and edit the re
 
 ![OCR Desktop recognizing a French example](docs/screenshot.png)
 
+## Demo
+
+[Watch the 31-second OCR Desktop demo](docs/OCR_Desktop_Demo.mp4). It shows a code screenshot being extracted, reviewed as editable Python, and saved as a `.py` file.
+
 ## Windows setup
 
 1. Install [Python 3.12](https://www.python.org/downloads/) with Tcl/Tk support. Run `python -m tkinter` to check the graphical toolkit.
